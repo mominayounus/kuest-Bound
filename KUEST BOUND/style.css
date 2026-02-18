@@ -1,0 +1,116 @@
+:root {
+  --cobalt-blue:#4169E1; ;
+  --cobalt-dark: #000080;
+  --accent-orange: #d46a1f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  background: var(--cobalt-dark);
+  color: #fff;
+}
+
+/* LEFT */
+.nav-left img {
+  height: 42px; 
+}
+
+/* CENTER */
+.nav-center {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-center a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-center a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: var(--accent-orange);
+  left: 0;
+  bottom: -6px;
+  transition: 0.3s;
+}
+
+.nav-center a:hover::after {
+  width: 100%;
+}
+
+/* RIGHT */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.phone {
+  font-weight: 600;
+}
+
+.nav-right i {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* SEARCH OVERLAY */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-content {
+  background: #fff;
+  padding: 30px;
+  display: flex;
+  gap: 15px;
+  position: relative;
+}
+
+.search-content input {
+  width: 320px;
+  padding: 12px;
+  border: 1px solid #ccc;
+}
+
+.search-content button {
+  background: var(--accent-orange);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.close-btn {
+  position: absolute;
+  top: -16px;
+  right: -15px;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--accent-orange);
+}
+

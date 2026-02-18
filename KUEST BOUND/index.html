@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<title>Kuest Bound</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+
+/* NAVBAR */
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;transition:.4s;position:relative;z-index:10}
+.blue-nav{background:#000080}.cream-nav{background:#f6efe7}
+.nav-left img{height:45px;cursor:pointer; margin-left: 60px;}
+.nav-center a{margin:0 15px;text-decoration:none;color:#fff;font-weight:500;position:relative;padding-bottom:4px}
+.cream-nav .nav-center a{color:#333;font-weight:530}
+.nav-center a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#d16727;transition:.3s}
+.nav-center a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:20px;color:#fff}
+.cream-nav .nav-right{color:#333}
+.nav-right i{cursor:pointer}
+.navbar.sticky{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  animation:navSlide .4s ease;
+}
+@keyframes navSlide{
+  from{transform:translateY(-100%)}
+  to{transform:translateY(0)}
+}
+
+
+/* SEARCH */
+.search-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000}
+.search-content{background:#fff;padding:35px;border-radius:10px;display:flex;gap:15px;position:relative}
+.search-content input{padding:14px 16px;border:1px solid #ccc;border-radius:5px;width:420px;font-size:16px}
+.search-content button{padding:14px 26px;background:#000080;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:16px}
+.cream-btn{background:#d16727!important}
+.close-btn{position:absolute;top:-12px;right:-12px;background:#000;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px}
+.close-orange{background:#d16727!important}
+
+/* DROPDOWN */
+.dd{position:relative;display:inline-block}
+.dd-panel{position:absolute;top:135%;left:0;min-width:260px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:14px;padding:12px;box-shadow:0 18px 45px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transform:translateY(15px) scale(.95);transition:.35s;z-index:999}
+.dd:hover .dd-panel{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.dd-panel span{padding:10px 14px;border-radius:10px;font-size:14px;cursor:pointer;color:#000080;transition:.25s}
+.dd-panel span:hover{background:#d16727;color:#fff;transform:translateX(5px)}
+.cream-nav .dd-panel span{color:#333}
+
+/* HERO */
+.hero-video{position:relative;width:100%;height:80vh;overflow:hidden}
+.bg-video{width:100%;height:100%;object-fit:cover}
+.hero-video::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.video-overlay-text{position:absolute;top:50%;left:8%;transform:translateY(-50%);color:#fff;z-index:2;max-width:600px}
+.small-text{font-size:22px;margin-bottom:10px}
+.big-text{font-size:56px;font-weight:bold;line-height:1.1}
+
+
+/* ===== OUR PROGRAMS : SAFE ADDITION ===== */
+.programs-section{
+  padding:70px 12%;
+  background:#f6efe7;
+}
+
+.programs-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:35px;
+}
+
+.programs-head h2{
+  font-size:40px;
+  color:#000080;
+}
+
+.programs-head p{
+  color:#555;
+  max-width:440px;
+  margin-top: 20px;
+  
+}
+
+.programs-row{
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+  padding-bottom:10px;
+  scroll-snap-type:x mandatory;
+    overflow-y: hidden;
+}
+
+.programs-row::-webkit-scrollbar{height:6px}
+.programs-row::-webkit-scrollbar-thumb{
+  background:#d16727;
+  border-radius:10px;
+}
+.programs-row::-webkit-scrollbar:vertical{
+  display: none;
+}
+.program-card{
+  min-width:280px;
+  background:#fff;
+  border-radius:18px;
+  padding:26px;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
+  
+  scroll-snap-align:start;
+  transition:.35s;
+}
+
+
+.program-card:hover{
+  transform:translateY(-8px);
+}
+
+.program-icon{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:#d16727;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  margin-bottom:18px;
+}
+
+.program-card h3{
+  color:#000080;
+  margin-bottom:10px;
+}
+
+.program-card p{
+  font-size:14px;
+  color:#555;
+  line-height:1.6;
+}
+
+/* CHATBOT */
+.chatbot-toggle{position:fixed;bottom:25px;right:25px;width:65px;height:65px;background:#d16727;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.25);z-index:9999}
+.chatbot-box{position:fixed; top: 30px;   bottom:100px;right:25px;width:340px;max-height:520px;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:9999}
+.chatbot-header{background:#d16727;color:#fff;padding:14px;font-weight:bold;display:flex;justify-content:space-between}
+.chatbot-messages{padding:15px;flex:1;overflow-y:auto;font-size:14px;background:#f9f9f9;display:flex;flex-direction:column}
+.bot-msg,.user-msg{margin-bottom:12px;padding:10px 14px;border-radius:14px;max-width:80%}
+.bot-msg{background:#eee;align-self:flex-start}
+.user-msg{background:#d16727;color:#fff;align-self:flex-end}
+.chatbot-input{display:flex;border-top:1px solid #ddd}
+.chatbot-input input{flex:1;border:none;padding:12px}
+.chatbot-input button{background:#000080;color:#fff;border:none;padding:0 16px}
+.quick-replies{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick-replies button{background:#fff;border:1px solid #d16727;color:#d16727;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+
+/* ===== LEARN BY DOING SECTION ===== */
+.learn-section{
+  background:#062255;
+  padding:90px 8%;
+}
+
+.learn-wrap{
+  display:flex;
+  gap:60px;
+  align-items:center;
+}
+
+.learn-video{
+  position:relative;
+  flex:1;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.25);
+   border: 2px solid #ffffff;
+}
+
+.learn-video video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.play-badge{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:48px;
+  color:#fff;
+  background:rgba(0,0,0,.25);
+  opacity:.9;
+}
+
+.learn-content{
+  flex:1;
+}
+
+.learn-content h5{
+  color:#d16727;
+  letter-spacing:2px;
+  font-size:14px;
+  margin-bottom:14px;
+}
+
+.learn-content h2{
+  font-size:42px;
+  color:#FFFF;;
+  margin-bottom:18px;
+}
+
+.learn-content p{
+  color:#b8b4b4;
+  line-height:1.8;
+  font-size:16px;
+  max-width:520px;
+}
+
+/* UNIQUE CTA */
+.cta-unique{
+  margin-top:30px;
+  padding:16px 34px;
+  background:#d16727;
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  font-size:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  transition:.35s;
+}
+
+.cta-unique i{
+  transition:.35s;
+}
+
+.cta-unique:hover{
+  background:#242935;
+}
+
+.cta-unique:hover i{
+  transform:translateX(6px);
+}
+.play-badge.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* ===== UNIQUE FEATURED PROGRAMS ===== */
+.featured-unique{
+  padding:90px 8%;
+  background:#DBF1FF;
+}
+
+.featured-unique h2{
+  font-size:44px;
+  color:#000080;
+  margin-bottom:50px;
+  letter-spacing:2px;
+  text-align: center;
+}
+
+/* GRID */
+.featured-layout{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  grid-template-rows:260px 220px;
+  gap:26px;
+ box-shadow:
+      0 45px 100px rgba(0,0,0,0.25),
+    0 20px 40px rgba(0,0,0,0.18);
+     position:relative;   /* ADD THIS */
+  z-index:1;   
+}
+
+/* CARD BASE */
+.f-card{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 35px 80px rgba(0,0,0,.18);
+  transition:.45s;
+}
+
+.f-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.6s;
+   box-shadow:
+    0 28px 55px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255,255,255,0.08);
+}
+ 
+
+/* OVERLAY */
+.f-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1));
+}
+
+/* TEXT */
+.f-info{
+  position:absolute;
+  bottom:14px;
+  left:24px;
+  right:24px;
+  color:#fff;
+  z-index:2;
+  margin-top: 6px;
+}
+
+.f-info span{
+  font-size:12px;
+  letter-spacing:2px;
+  opacity:.85;
+}
+
+.f-info h3{
+  line-height:1.3;
+   font-weight:700;        /* medium-light */
+  margin-top:8px;         /* span se thora gap */
+  opacity:0.9;
+}
+
+/* HOVER */
+.f-card:hover img{
+  transform:scale(1.1);
+}
+.f-card:hover{
+  transform:translateY(-10px);
+}
+
+/* POSITIONING */
+.khoj{ grid-row:1 / span 2; }
+.summer{ grid-column:2; }
+.extreme{ grid-column:3; }
+.corporate{ grid-column:2 / span 2; }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .featured-layout{
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+  }
+  .khoj,.summer,.extreme,.corporate{
+    grid-column:auto;
+    grid-row:auto;
+    height:260px;
+  }
+}
+
+/* ===== SCROLL REVEAL EFFECTS (NO UI CHANGE) ===== */
+/* ===== SCROLL REVEAL EFFECTS (NO LAYOUT CHANGE) ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .9s ease;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* softer left/right motion */
+.reveal-left{
+  transform:translateX(-40px);
+}
+.reveal-right{
+  transform:translateX(40px);
+}
+
+.reveal-left.show,
+.reveal-right.show{
+  transform:translateX(0);
+}
+
+/* cards pop effect */
+.program-card,
+.f-card{
+  transition:transform .45s ease, opacity .6s ease;
+}
+/* ===== WHY ULTIMATE ===== */
+.why-ultimate{
+  padding:110px 8%;
+  background:linear-gradient(135deg,#021733,#062255);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+
+/* subtle animated glow */
+.why-ultimate::before{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle,#d16727 0%,transparent 70%);
+  top:-150px;
+  right:-150px;
+  opacity:.15;
+  animation:glowMove 6s infinite alternate ease-in-out;
+}
+
+@keyframes glowMove{
+  from{transform:translateY(0)}
+  to{transform:translateY(40px)}
+}
+
+.why-wrapper{
+  display:flex;
+  gap:60px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+/* LEFT */
+.why-left{
+  flex:1;
+  min-width:280px;
+}
+
+.why-left h5{
+  color:#d16727;
+  letter-spacing:3px;
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+.why-left h2{
+  font-size:44px;
+  margin-bottom:20px;
+}
+
+.why-left p{
+  color:#cfcfcf;
+  line-height:1.8;
+  margin-bottom:35px;
+  max-width:500px;
+}
+
+/* ===== PREMIUM STATS STYLE ===== */
+
+.why-stats{
+  display:flex;
+  gap:60px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+.stat{
+  transition:.4s ease;
+}
+
+/* 🔥 BIGGER NUMBERS */
+.stat h3{
+  font-size:30px;              /* FONT SIZE INCREASED */
+  font-weight:800;
+  color:#d16727;
+  line-height:1;
+  margin-bottom:8px;
+  text-shadow:0 15px 35px rgba(209,103,39,.35);
+}
+
+
+/* Label */
+.stat span{
+  font-size:45px;
+  letter-spacing:1px;
+  color:#cfcfcf;
+}
+
+/* Hover Lift */
+.stat:hover{
+  transform:translateY(-10px) scale(1.05);
+}
+
+/* ===== POP REVEAL ANIMATION ===== */
+
+.reveal-pop{
+  opacity:0;
+  transform:translateY(80px) scale(.85);
+  transition:all 1s cubic-bezier(.17,.67,.3,1.33);
+}
+
+.reveal-pop.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+
+/* RIGHT */
+.why-right{
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+}
+
+/* BOX */
+.why-box{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:30px;
+  border-radius:20px;
+  transition:.4s;
+ 
+}
+
+.why-box i{
+  font-size:28px;
+  margin-bottom:15px;
+  color:#d16727;
+}
+
+.why-box h3{
+  margin-bottom:10px;
+}
+
+.why-box p{
+  font-size:14px;
+  color:#ddd;
+}
+
+/* Hover Glow */
+.why-box:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  border-color:#d16727;
+}
+
+/* ===== EXPANDING FAVOURITE SECTION ===== */
+
+.favourite-expand{
+  padding:120px 8%;
+  background:#f6efe7;
+  overflow:hidden;
+}
+
+.fav-head{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.fav-head h5{
+  color:#d16727;
+  letter-spacing:3px;
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.fav-head h2{
+  color:#062255;
+  font-size:48px;
+}
+
+.expand-wrapper{
+  display:flex;
+  gap:25px;
+  height:450px;
+}
+
+.expand-card{
+  flex:1;
+  position:relative;
+  border-radius:25px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all .6s cubic-bezier(.17,.67,.3,1.33);
+  opacity:0;
+  transform:translateY(100px);
+}
+
+.expand-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:1s;
+}
+
+/* Dark overlay */
+.expand-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+ 
+}
+
+/* Content */
+.expand-content{
+  position:absolute;
+  bottom:30px;
+  left:30px;
+  right:30px;
+  color:#fff;
+  z-index:2;
+  transform:translateY(30px);
+  opacity:0;
+  transition:.5s;
+}
+
+.expand-content h3{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.expand-content p{
+  font-size:14px;
+  opacity:.85;
+}
+
+/* HOVER MAGIC */
+.expand-card:hover{
+  flex:2;
+}
+
+.expand-card:hover img{
+  transform:scale(1.1);
+}
+
+.expand-card:hover .expand-content{
+  transform:translateY(0);
+  opacity:1;
+}
+
+/* Scroll reveal */
+.expand-card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .expand-wrapper{
+    flex-direction:column;
+    height:auto;
+  }
+  .expand-card{
+    height:300px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar blue-nav" id="navbar">
+  <div class="nav-left">
+    <img src="Artboard 13@4x.png" id="logo" data-white="Artboard 13@4x.png" data-orange="Artboard 2@4x.png">
+  </div>
+  <nav class="nav-center">
+    <div class="dd"><a href="#">About Us</a><div class="dd-panel">
+      <span>Who we are</span>
+      <span>Mission</span>
+      <span>Core Value</span>
+      <span>Our Story</span>
+      <span>Our Team</span></div></div>
+    <div class="dd"><a href="#"> Approach</a><div class="dd-panel">
+      <span>KB Model</span>
+      <span>Our Expedition</span>
+      <span>Team Dynamics</span>
+      <span>Safety & Risk</span>
+      <span>Environmental Stewardship</span>
+      <span>Inclusion</span></div></div>
+    <div class="dd"><a href="#">Our Programs</a><div class="dd-panel"><span>Extreme Adventure & Trekking</span><span>Khoj</span><span>Summer Camp</span><span>Corporate Adventure</span><span>Youth Leadership</span><span>Featured Programs</span></div></div>
+    <a href="#">Stories</a>
+  </nav>
+  <div class="nav-right"><span class="phone">+1 800-710-6657</span><i class="fa-solid fa-magnifying-glass" id="openSearch"></i></div>
+</header>
+
+<section class="hero-video">
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="mixkit-man-enjoying-the-view-of-the-woods-21441-medium.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay-text">
+    <h2 class="small-text">Your Outdoor Classroom</h2>
+    <h1 class="big-text">Wild Places<br>Real Leadership</h1>
+  </div>
+</section>
+
+<div class="search-overlay" id="searchBox">
+  <div class="search-content">
+    <input type="text" placeholder="Search...">
+    <button id="searchBtn">Search</button>
+    <span class="close-btn" id="closeSearch">&times;</span>
+  </div>
+</div>
+
+<div class="chatbot-toggle" id="chatToggle"><i class="fa-solid fa-comments"></i></div>
+
+<div class="chatbot-box" id="chatbot">
+  <div class="chatbot-header">Expedition Assistant <i class="fa-solid fa-xmark" id="closeChat" style="cursor:pointer;"></i></div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="bot-msg">Hi Explorer! 👋 Ready for your next adventure?</div>
+    <div class="quick-replies">
+      <button onclick="quickReply('Programs')">Programs</button>
+      <button onclick="quickReply('Prices')">Prices</button>
+      <button onclick="quickReply('Safety')">Safety</button>
+      <button onclick="quickReply('Contact')">Contact</button>
+    </div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="userInput" placeholder="Ask about adventures...">
+    <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- ===== OUR PROGRAMS (SAFE SECTION) ===== -->
+<section class="programs-section">
+
+  <div class="programs-head">
+    <div>
+      <h2>Our Programs</h2>
+      <p>Purpose-driven expeditions designed to build leadership, resilience & self-discovery.</p>
+    </div>
+  </div>
+
+  <div class="programs-row">
+
+    <div class="program-card">
+      <div class="program-icon"><i class="fa-solid fa-mountain"></i></div>
+      <h3>Extreme Adventure & Trekking</h3>
+      <p>High-altitude treks that push limits, strengthen mindset, and build real-world leadership.</p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon"><i class="fa-solid fa-compass"></i></div>
+      <h3>Khoj</h3>
+      <p>A guided journey of self-discovery through nature, reflection, and experiential learning.</p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon"><i class="fa-solid fa-campground"></i></div>
+      <h3>Summer Camp</h3>
+      <p>Outdoor camps focused on confidence, creativity, teamwork, and unforgettable experiences.</p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon"><i class="fa-solid fa-people-group"></i></div>
+      <h3>Corporate Adventure</h3>
+      <p>Strategic outdoor programs that enhance collaboration, trust, and decision-making.</p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon"><i class="fa-solid fa-user-graduate"></i></div>
+      <h3>Youth Leadership</h3>
+      <p>Leadership expeditions designed to build confidence, resilience, and communication skills.</p>
+    </div>
+
+  </div>
+  
+
+</section>
+
+<section class="learn-section">
+  <div class="learn-wrap">
+
+    <!-- VIDEO -->
+    <div class="learn-video">
+      <video id="learnVideo" controls playsinline preload="metadata"autoplay muted loop playsinline>
+        <source src="mixkit-man-enjoying-the-view-of-the-woods-21441-medium.mp4" type="video/mp4">
+      </video>
+      <div class="play-badge" id="playBtn">
+        <i class="fa-solid fa-play"></i>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="learn-content">
+      <h5>LEARN BY DOING</h5>
+      <h2>With The Leader In Outdoor Education</h2>
+      <p>
+        Our expeditions blend immersive wilderness journeys with expert mentorship.
+        Every experience is designed to build leadership, confidence, and real-world
+        decision-making skills that stay with you for life.
+      </p>
+
+      <button class="cta-unique">
+        Explore Experiences <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== FEATURED PROGRAMS : UNIQUE ===== -->
+<section class="featured-unique">
+
+  <h2>FEATURED PROGRAMS</h2>
+
+  <div class="featured-layout">
+
+    <!-- KHOJ (MAIN HERO) -->
+    <div class="f-card khoj">
+      <img src="khoj.jpg">
+      <div class="f-info">
+       
+        <h3>KHOJ PROGRAM</h3>
+      </div>
+    </div>
+
+    <!-- SUMMER CAMP -->
+    <div class="f-card summer">
+      <img src="summer-camp.jpg">
+      <div class="f-info">
+        
+        <h3>SUMMER CAMP</h3>
+      </div>
+    </div>
+
+    <!-- EXTREME TREK -->
+    <div class="f-card extreme">
+      <img src="extreme-trek.jpg">
+      <div class="f-info">
+        
+        <h3>EXTREME TREKKING</h3>
+      </div>
+    </div>
+
+    <!-- CORPORATE -->
+    <div class="f-card corporate">
+      <img src="corporate.jpg">
+      <div class="f-info">
+ 
+        <h3>CORPORATE ADVENTURE</h3>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="why-ultimate">
+
+  <div class="why-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="why-left">
+      <h5>WHY CHOOSE KUEST BOUND</h5>
+      <h2>Where Adventure<br>Meets Leadership</h2>
+      <p>
+        We design transformative outdoor experiences that go beyond adventure.
+        Our programs build confidence, resilience, and leadership skills that
+        last a lifetime.
+      </p>
+
+     <div class="why-stats">
+
+  <div class="stat">
+    <h3><span class="counter" data-target="5000">0</span>+</h3>
+  </div>
+
+  <div class="stat">
+    <h3><span class="counter" data-target="15">0</span>+</h3>
+   
+  </div>
+
+  <div class="stat">
+    <h3><span class="counter" data-target="100">0</span>%</h3>
+    
+  </div>
+
+</div>
+
+    </div>
+
+    <!-- RIGHT SIDE CARDS -->
+    <div class="why-right">
+
+      <div class="why-box">
+        <i class="fa-solid fa-mountain-sun"></i>
+        <h3>Authentic Wilderness</h3>
+        <p>Real outdoor challenges designed for real growth.</p>
+      </div>
+
+      <div class="why-box">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Certified Safety</h3>
+        <p>International safety standards & expert instructors.</p>
+      </div>
+
+      <div class="why-box">
+        <i class="fa-solid fa-people-group"></i>
+        <h3>Leadership Focused</h3>
+        <p>Confidence, teamwork & decision-making mastery.</p>
+      </div>
+
+      <div class="why-box">
+        <i class="fa-solid fa-star"></i>
+        <h3>Proven Results</h3>
+        <p>Thousands transformed through experiential learning.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ===== OUR FAVOURITE PROGRAM : EXPANDING STYLE ===== -->
+<section class="favourite-expand">
+
+  <div class="fav-head">
+    <h5>OUR FAVOURITE</h5>
+    <h2>Signature Expeditions</h2>
+  </div>
+
+  <div class="expand-wrapper">
+
+    <div class="expand-card">
+      <img src="khoj.jpg">
+      <div class="expand-content">
+        <h3>KHOJ PROGRAM</h3>
+        <p>A journey of self discovery in the wild.</p>
+      </div>
+    </div>
+
+    <div class="expand-card">
+      <img src="summer-camp1.jpg">
+      <div class="expand-content">
+        <h3>SUMMER CAMP</h3>
+        <p>Adventure, leadership & unforgettable memories.</p>
+      </div>
+    </div>
+
+    <div class="expand-card">
+      <img src="extreme-trek.jpg">
+      <div class="expand-content">
+        <h3>EXTREME TREKKING</h3>
+        <p>Push limits. Build resilience. Lead boldly.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<script>
+// SEARCH
+openSearch.onclick=()=>searchBox.style.display="flex";
+closeSearch.onclick=()=>searchBox.style.display="none";
+
+// NAV COLOR TOGGLE
+logo.addEventListener("click",()=>{
+  navbar.classList.toggle("cream-nav");
+  navbar.classList.toggle("blue-nav");
+  logo.src = navbar.classList.contains("cream-nav") ? logo.dataset.orange : logo.dataset.white;
+});
+
+// CHATBOT OPEN/CLOSE
+chatToggle.onclick=()=>chatbot.style.display="flex";
+closeChat.onclick=()=>chatbot.style.display="none";
+
+function addMessage(text,type){
+  const msg=document.createElement("div");
+  msg.className=type==="user"?"user-msg":"bot-msg";
+  msg.innerText=text;
+  chatMessages.appendChild(msg);
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+
+function botReply(text){
+  const typing=document.createElement("div");
+  typing.className="bot-msg";
+  typing.innerText="Typing...";
+  chatMessages.appendChild(typing);
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+  setTimeout(()=>{typing.remove();addMessage(text,"bot");},900);
+}
+
+function sendMessage(){
+  const text=userInput.value.trim();
+  if(!text) return;
+  addMessage(text,"user");
+  userInput.value="";
+  const lower=text.toLowerCase();
+
+  if(lower.includes("khoj")) botReply("🌍 Khoj is a discovery adventure with hiking, survival skills & confidence challenges.");
+  else if(lower.includes("summer")) botReply("☀️ Summer Camp includes outdoor games, bonfires, teamwork missions & leadership fun.");
+  else if(lower.includes("corporate")) botReply("🏔️ Corporate Adventure builds teamwork & leadership through outdoor challenges.");
+  else if(lower.includes("youth")) botReply("🧭 Youth Leadership develops confidence, resilience & communication skills.");
+  else if(lower.includes("trek")||lower.includes("extreme")) botReply("⛰️ Extreme Trekking includes high-altitude expeditions with expert guides.");
+  else if(lower.includes("price")||lower.includes("cost")) botReply("💰 Prices vary by program and duration. Which program interests you?");
+  else if(lower.includes("safety")) botReply("🛡️ Safety first! Certified instructors and strict risk management on all trips.");
+  else if(lower.includes("contact")) botReply("📞 Call +1 800-710-6657 or email info@outboundexpeditionz.com");
+  else botReply("✨ Ask me about Khoj, Summer Camp, Trekking, or Leadership programs!");
+}
+
+userInput.addEventListener("keypress",e=>{if(e.key==="Enter") sendMessage();});
+
+function quickReply(topic){
+  addMessage(topic,"user");
+  if(topic==="Programs") botReply("We offer Trekking, Khoj, Summer Camps, Youth Leadership & Corporate Adventure.");
+  if(topic==="Prices") botReply("Tell me the program name and I’ll guide you on pricing.");
+  if(topic==="Safety") botReply("All expeditions follow international safety standards.");
+  if(topic==="Contact") botReply("Reach us anytime at +1 800-710-6657 📞");
+}
+
+const learnVideo = document.getElementById("learnVideo");
+const playBtn = document.getElementById("playBtn");
+
+playBtn.addEventListener("click", () => {
+  learnVideo.play();
+  playBtn.classList.add("hidden");
+});
+
+learnVideo.addEventListener("pause", () => {
+  playBtn.classList.remove("hidden");
+});
+
+learnVideo.addEventListener("ended", () => {
+  playBtn.classList.remove("hidden");
+});
+
+/* ===== STICKY NAVBAR ON SCROLL ===== */
+const nav = document.getElementById("navbar");
+const hero = document.querySelector(".hero-video");
+
+window.addEventListener("scroll",()=>{
+  if(window.scrollY > hero.offsetHeight - 80){
+    nav.classList.add("sticky");
+  }else{
+    nav.classList.remove("sticky");
+  }
+});
+/* ===== SCROLL ANIMATION OBSERVER ===== */
+const reveals = document.querySelectorAll(
+  ".program-card, .learn-video, .learn-content, .f-card, .why-box, .why-left, .stat"
+);
+
+
+reveals.forEach(el=>{
+  el.classList.add("reveal");
+});
+
+const counters = document.querySelectorAll(".counter");
+let counterStarted = false;
+
+function runCounter(){
+  counters.forEach(counter=>{
+    const target = +counter.getAttribute("data-target");
+    let count = 0;
+    const increment = target / 100;
+
+    const update = () => {
+      count += increment;
+      if(count < target){
+        counter.innerText = Math.floor(count);
+        requestAnimationFrame(update);
+      } else {
+        counter.innerText = target;
+      }
+    };
+    update();
+  });
+}
+
+/* ===== SCROLL POP EFFECT ===== */
+const popElements = document.querySelectorAll(".why-box, .why-left, .stat");
+
+popElements.forEach(el=>{
+  el.classList.add("reveal-pop");
+});
+
+const popObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+
+      if(!counterStarted && entry.target.classList.contains("stat")){
+        runCounter();
+        counterStarted = true;
+      }
+    }
+  });
+},{threshold:0.3});
+
+popElements.forEach(el=>popObserver.observe(el));
+
+/* ===== NORMAL REVEAL EFFECT ===== */
+const normalReveals = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:0.2});
+
+normalReveals.forEach(el=>revealObserver.observe(el));
+
+/* ===== EXPAND SCROLL POP EFFECT ===== */
+const expandCards = document.querySelectorAll(".expand-card");
+
+const expandObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:0.3});
+
+expandCards.forEach(card=>{
+  expandObserver.observe(card);
+});
+
+</script>
+
+</body>
+</html>

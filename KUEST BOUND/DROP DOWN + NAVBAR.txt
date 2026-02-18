@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Outbound Expeditionz</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      transition: background-color 0.4s ease;
+    }
+
+    .blue-nav {
+      background-color: #000080;
+    }
+
+    .cream-nav {
+      background-color: #f6efe7;
+    }
+
+    /* LOGO */
+    .nav-left img {
+      height: 45px;
+      cursor: pointer;
+    }
+
+    /* CENTER LINKS */
+    .nav-center a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .cream-nav .nav-center a {
+      color: #333;
+      font-weight: 530;
+    }
+
+    .nav-center a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: #d16727;
+      transition: width 0.3s ease;
+    }
+
+    .nav-center a:hover::after {
+      width: 100%;
+    }
+
+    /* RIGHT */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: white;
+    }
+
+    .cream-nav .nav-right {
+      color: #333;
+    }
+
+    .nav-right i {
+      cursor: pointer;
+    }
+
+    /* SEARCH */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .search-content {
+      background: #fff;
+      padding: 35px;
+      border-radius: 10px;
+      display: flex;
+      gap: 15px;
+      position: relative;
+    }
+
+    .search-content input {
+      padding: 14px 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 420px;
+      font-size: 16px;
+    }
+
+    .search-content button {
+      padding: 14px 26px;
+      background: #000080;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .cream-btn {
+      background-color: #d16727 !important;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      background: #000;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .close-orange {
+      background-color: #d16727 !important;
+    }
+
+    /* ================= UNIQUE DROPDOWN ================= */
+
+    .dd {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dd-panel {
+      position: absolute;
+      top: 135%;
+      left: 0;
+      min-width: 260px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px) scale(0.95);
+      transition: all 0.35s ease;
+      z-index: 999;
+    }
+
+    .dd:hover .dd-panel {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .dd-panel span {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #000080;
+      transition: all 0.25s ease;
+    }
+
+    .dd-panel span:hover {
+      background: #d16727;
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .cream-nav .dd-panel span {
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar blue-nav" id="navbar">
+  <div class="nav-left">
+    <img src="Artboard 13@4x.png" alt="Logo" id="logo"
+      data-white="Artboard 13@4x.png"
+      data-orange="Artboard 2@4x.png">
+  </div>
+
+  <nav class="nav-center">
+
+    <div class="dd">
+      <a href="#">Our Mission</a>
+      <div class="dd-panel">
+        <span>Transformative Programs</span>
+        <span>Adventure Empowerment</span>
+        <span>Environmental Stewardship</span>
+        <span>Community Bonds</span>
+        <span>Safety & Excellence</span>
+      </div>
+    </div>
+
+    <div class="dd">
+      <a href="#">Our Team</a>
+      <div class="dd-panel">
+        <span>Field Staff</span>
+        <span>Leaders</span>
+        <span>Safety Expertise</span>
+        <span>Local Knowledge</span>
+      </div>
+    </div>
+
+    <div class="dd">
+      <a href="#">Our Programs</a>
+      <div class="dd-panel">
+        <span>Extreme Adventure & Trekking</span>
+        <span>Khoj</span>
+        <span>Summer Camp</span>
+        <span>Corporate Adventure</span>
+        <span>Youth Leadership</span>
+        <span>Featured Programs</span>
+      </div>
+    </div>
+
+    <a href="#">About Us</a>
+  </nav>
+
+  <div class="nav-right">
+    <span class="phone">+1 800-710-6657</span>
+    <i class="fa-solid fa-magnifying-glass" id="openSearch"></i>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchBox">
+  <div class="search-content">
+    <input type="text" placeholder="Search...">
+    <button id="searchBtn">Search</button>
+    <span class="close-btn" id="closeSearch">&times;</span>
+  </div>
+</div>
+
+<script>
+  const openSearch = document.getElementById("openSearch");
+  const closeSearch = document.getElementById("closeSearch");
+  const searchBox = document.getElementById("searchBox");
+  const searchBtn = document.getElementById("searchBtn");
+
+  openSearch.onclick = () => searchBox.style.display = "flex";
+  closeSearch.onclick = () => searchBox.style.display = "none";
+
+  const navbar = document.getElementById("navbar");
+  const logo = document.getElementById("logo");
+
+  let isCream = false;
+
+  logo.addEventListener("click", () => {
+    isCream = !isCream;
+
+    if (isCream) {
+      navbar.classList.replace("blue-nav","cream-nav");
+      logo.src = logo.dataset.orange;
+      searchBtn.classList.add("cream-btn");
+      closeSearch.classList.add("close-orange");
+    } else {
+      navbar.classList.replace("cream-nav","blue-nav");
+      logo.src = logo.dataset.white;
+      searchBtn.classList.remove("cream-btn");
+      closeSearch.classList.remove("close-orange");
+    }
+  });
+</script>
+
+</body>
+</html>
